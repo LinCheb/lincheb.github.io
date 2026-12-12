@@ -173,7 +173,7 @@ outils s'intègrent à leurs systèmes existants. Aujourd'hui, je me reconvertis
       <div class="tl-i future"><span class="tl-d">à partir de mai 2027</span><h3>🎯 Stage en administration systèmes & réseaux</h3><p>MCO, Windows/Linux, Active Directory, réseau, supervision, virtualisation, sauvegarde.</p></div>
       <div class="tl-i"><span class="tl-d">oct. 2026 → avr. 2027</span><h3>Administratrice Systèmes & Réseaux — DesCodeuses</h3><p>Formation intensive de 6 mois, suivie de 6 mois de stage.</p></div>
       <div class="tl-i"><span class="tl-d">juillet 2026</span><h3>Google Cybersecurity Professional Certificate</h3><p>Fondamentaux de la cybersécurité, réseau, Linux, SQL, SIEM.</p><span id="credly-link"></span></div>
-      <div class="tl-i"><span class="tl-d">avril 2026</span><h3>Introduction à EBIOS Risk Manager — Club EBIOS / ANSSI</h3><p>MOOC d'initiation à la méthode française d'analyse de risque. <a href="#labs">→ appliqué à mon lab ACL</a></p></div>
+      <div class="tl-i"><span class="tl-d">avril 2026</span><h3>Introduction à EBIOS Risk Manager — Club EBIOS / ANSSI</h3><p>MOOC d'initiation à la méthode française d'analyse de risque. <a href="https://github.com/LinCheb/lab-windows-server" target="_blank" rel="noopener">→ analyse de risque dans mon lab Windows Server</a>
       <div class="tl-i"><span class="tl-d">2013</span><h3>Master Développement commercial — ICD Business School</h3><p>15 ans d'expérience commerciale, dont 7 ans en Account Manager B2B.</p></div>
     </div>
   </div>
@@ -228,10 +228,10 @@ const PROJETS = [
     lien: 'https://github.com/LinCheb/Lab-cisco-vlan',
     image: 'schema-vlan.png',   // fichier fourni, à déposer à côté de index.html
     secours: 'https://raw.githubusercontent.com/LinCheb/Lab-cisco-vlan/main/v1-vlan-routage/captures/topologie.png',
-    description: "Réseau d'entreprise segmenté en 5 VLAN (client, direction, supervision, serveurs, IT), routage inter-VLAN en router-on-a-stick, administration en SSH v2, routage statique vers l'extérieur. 2 pannes diagnostiquées et documentées.",
-    enclair: "Le réseau est découpé en zones, comme les étages d'un immeuble. Pour l'instant, les portes entre étages sont encore ouvertes : les fermer, c'est l'étape suivante (v2).",
+    description: "Réseau d'entreprise segmenté en 5 VLAN (client, direction, supervision, serveurs, IT), routage inter-VLAN en router-on-a-stick, administration en SSH, routage statique vers l'extérieur. 2 pannes diagnostiquées et documentées.",
+    enclair: "Le réseau est découpé en zones, comme les étages d'un immeuble. Pour l'instant, les portes entre étages sont encore ouvertes : les fermer, c'est l'étape suivante.",
     secu: "Un VLAN isole, mais ne protège pas tout seul : sans ACL, le routeur laisse tout passer.",
-    tags: ['Cisco Packet Tracer', '802.1Q', 'Router-on-a-stick', 'SSH v2', 'Routage statique']
+    tags: ['Cisco Packet Tracer', '802.1Q', 'Router-on-a-stick', 'SSH', 'Routage statique']
   },
   {
     icone: '💻',
@@ -244,32 +244,21 @@ const PROJETS = [
     secu: "Sans le mot de passe, j'ai pu lire tout le disque. Le mot de passe protège l'accès au système, pas les données : seul le chiffrement (FileVault, BitLocker, LUKS) les protège.",
     tags: ['Linux Mint', 'Boot EFI', 'Sauvegarde', 'UFW', 'Chiffrement']
   },
-  {
-    icone: '🧱',
-    titre: 'Filtrage inter-VLAN avec des ACL (v2)',
-    statut: 'en-cours',
-    lien: 'https://github.com/LinCheb/Lab-cisco-vlan/tree/main/v2-acl',
-    image: '',
-    description: "Suite du lab VLAN : appliquer le moindre privilège. Le VLAN Client ne joint plus la Gestion IT, seul le VLAN IT administre les équipements en SSH.",
-    enclair: "On ferme les portes entre les étages : chaque service n'accède qu'à ce dont il a besoin.",
-    secu: "",
-    risque: {
-      menace: "En v1, rien ne filtre entre VLAN : un poste du VLAN Client infecté (pièce jointe piégée) peut joindre la Gestion IT et tenter une connexion SSH sur le routeur et le switch.",
-      parade: "Des ACL sur RT1 (moindre privilège) : Client ✕ Gestion IT · SSH réservé au VLAN IT · DNS/DHCP autorisés pour tous.",
-      reste:  "Un poste du VLAN IT compromis garde l'accès. Pistes : journaliser les connexions SSH, protéger fortement les comptes admin."
-    },
-    tags: ['ACL', 'Moindre privilège', 'Cisco']
-  },
-  {
+    {
     icone: '🏢',
-    titre: 'Active Directory de A à Z',
-    statut: 'a-venir',
-    lien: '',
-    image: '',
-    description: "Monter un domaine, créer utilisateurs et groupes, déployer des GPO, gérer DNS et DHCP.",
-    enclair: '',
-    secu: '',
-    tags: ['Windows Server', 'AD DS', 'GPO']
+    titre: 'Infrastructure Windows Server redondante',
+    statut: 'valide',
+    lien: 'https://github.com/LinCheb/lab-windows-server',
+    image: 'https://raw.githubusercontent.com/LinCheb/lab-windows-server/main/captures/00-schema.png',
+    description: "Domaine form-linda.loc avec 2 contrôleurs de domaine, DNS intégré à l'AD, DHCP en basculement 50/50, RAID 1, partages sécurisés par permissions NTFS (RH / Direction) et lecteurs réseau déployés par GPO. 1 panne diagnostiquée et documentée.",
+    enclair: "Si un serveur tombe, l'autre prend le relais : les salariés continuent à se connecter et à recevoir une adresse réseau. Et chaque service n'ouvre que les dossiers qui le concernent.",
+    secu: "Moindre privilège : chaque groupe n'accède qu'à ses dossiers, et le groupe Utilisateurs par défaut est retiré des partages sensibles.",
+    risque: {
+      menace: "Si DC-01 tombe, l'authentification continue via DC-02, mais les partages hébergés sur DC-01 deviennent inaccessibles.",
+      parade: "RAID 1 contre la panne d'un disque · DNS et DHCP répartis sur les 2 serveurs.",
+      reste:  "Le RAID n'est pas une sauvegarde. Pistes : serveur de fichiers dédié ou DFS, et règle de sauvegarde 3-2-1."
+    },
+    tags: ['Windows Server', 'AD DS', 'DNS', 'DHCP failover', 'RAID 1', 'NTFS', 'GPO']
   },
   {
     icone: '⚙️',
